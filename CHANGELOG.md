@@ -4,6 +4,29 @@ All notable changes to `phil/short-link-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.1-alpha - 2026-12-01
+
+### Changed
+
+- Requires the latest minor of each dependency (`doctrine/orm` 3.8, `doctrine/dbal` 4.6, `symfony/polyfill-php86`
+  1.43), and of each development requirement (`doctrine/doctrine-bundle` 3.4, `twig/twig` 3.31,
+  `symfony/translation-contracts` 3.8).
+- The development requirements take `twig/twig` 3.31.1 or later, which fixes the advisories of its sandbox published on
+  2026-11-24.
+- Requires `symfony/serializer`, `symfony/property-access` and `symfony/property-info` 8.2: the pages read their query
+  string with `#[MapQueryString]`, and need the Serializer of FrameworkBundle, on whenever `symfony/serializer` is
+  installed.
+
+### Fixed
+
+- The list of the short links reads `?page=` into `PageQuery` with `#[MapQueryString]` and `skip_invalid_attributes`: a
+  value that is not a whole number (`?page=abc`, `?page[]=2`) shows the first page instead of answering 400.
+
+### Security
+
+- Requires `phil/redirects-bundle` 0.1.2-alpha, which conflicts with an EasyAdmin open to GHSA-f7rw-7wx5-3c54; earlier
+  versions are no longer accepted.
+
 ## 0.1.0-alpha - 2026-11-20
 
 ### Added
