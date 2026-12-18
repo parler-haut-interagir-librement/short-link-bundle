@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=9378b1c65aad3aba80a9a32f90bf1f174c347e967adef0e857a0f823de20bb87 -->
+<!-- phil-dev source-sha256=76d147fb381dc4e493dc87d2ad240a73e8b2b74e14f47a5c4490d147f4928817 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,26 @@
 Tous les changements notables de `phil/short-link-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.4-alpha - 2026-12-18
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/analytics-bundle` 0.3, la version mineure publiée le 2026-12-16, et
+  aucune plus ancienne.
+- Accepte `phil/url` 0.3, la version mineure qu'ouvre sa branche principale, ainsi que 0.2.
+
+### Sécurité
+
+- Refuse `symfony/form`, `symfony/routing` et `symfony/security-core` avant la 8.2.2 quand ils sont installés : le
+  paquet s'en sert à l'exécution quand l'application les a, et les versions de sécurité de Symfony du 2026-12-16
+  corrigent les avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `symfony/form`
+  `CVE-2026-151734` et `CVE-2026-149616` ; `symfony/routing` `CVE-2026-149619`, `CVE-2026-149620` et `CVE-2026-149621` ;
+  `symfony/security-core` `CVE-2026-149612`, `CVE-2026-151742` et `CVE-2026-149627`.
+- Exige `phil/rate-limit` 0.1.3-alpha, son dernier correctif de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Exige `phil/redirects-bundle` 0.2.2-alpha, son dernier correctif de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.1.3-alpha - 2026-12-16
 

@@ -6,6 +6,24 @@ All notable changes to `phil/short-link-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.4-alpha - 2026-12-18
+
+### Changed
+
+- The development requirements take `phil/analytics-bundle` 0.3, the minor version published on 2026-12-16, and no
+  earlier one.
+- Accepts `phil/url` 0.3, the minor version its main branch opens, as well as 0.2.
+
+### Security
+
+- Refuses `symfony/form`, `symfony/routing` and `symfony/security-core` before 8.2.2 when installed: the package runs
+  them when the application has them, and the security releases of Symfony of 2026-12-16 fix the advisories on the
+  earlier versions, which are no longer accepted. The advisories fixed: `symfony/form` `CVE-2026-151734` and
+  `CVE-2026-149616`; `symfony/routing` `CVE-2026-149619`, `CVE-2026-149620` and `CVE-2026-149621`;
+  `symfony/security-core` `CVE-2026-149612`, `CVE-2026-151742` and `CVE-2026-149627`.
+- Requires `phil/rate-limit` 0.1.3-alpha, its latest security release; earlier versions are no longer accepted.
+- Requires `phil/redirects-bundle` 0.2.2-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.1.3-alpha - 2026-12-16
 
 ### Changed
