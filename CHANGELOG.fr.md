@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=76d147fb381dc4e493dc87d2ad240a73e8b2b74e14f47a5c4490d147f4928817 -->
+<!-- phil-dev source-sha256=b08dd0e705c237723185bc9f3c132c85ccde7619da3c604d3e780522f1e07e02 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,25 @@
 Tous les changements notables de `phil/short-link-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.5-alpha - 2026-12-22
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/analytics-bundle` 0.4, la version mineure publiée le 2026-12-18, et
+  aucune plus ancienne.
+- La liste des liens est lue pour l'affichage seulement : un changement fait à un lien de
+  `ShortLinkRepository::page()` n'est pas enregistré.
+- Un test tient la liste des liens à son nombre de requêtes, afin qu'aucune requête ne s'ajoute pour chaque ligne. Les
+  dépendances de développement prennent `phil/dev-tools`, dont `QueryBudget` les compte.
+
+### Sécurité
+
+- Refuse `twig/twig` avant la 3.32.1 quand il est installé : la version de sécurité de Twig du 2026-12-21 corrige les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé),
+  `CVE-2026-156288`, `CVE-2026-156285` et `CVE-2026-156286`.
+- Exige `phil/redirects-bundle` 0.2.3-alpha, son dernier correctif de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.1.4-alpha - 2026-12-18
 

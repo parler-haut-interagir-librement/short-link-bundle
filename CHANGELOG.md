@@ -6,6 +6,24 @@ All notable changes to `phil/short-link-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.5-alpha - 2026-12-22
+
+### Changed
+
+- The development requirements take `phil/analytics-bundle` 0.4, the minor version published on 2026-12-18, and no
+  earlier one.
+- The list of the links is read for display only: a change made to a link of `ShortLinkRepository::page()` is not
+  stored.
+- A test holds the list of the links to its number of queries, so that no query is added for each row. The development
+  requirements take `phil/dev-tools`, whose `QueryBudget` counts them.
+
+### Security
+
+- Refuses `twig/twig` before 3.32.1 when installed: the security release of Twig of 2026-12-21 fixes the advisories on
+  the earlier versions, which are no longer accepted. The advisories fixed: `CVE-2026-156287` (high), `CVE-2026-156288`,
+  `CVE-2026-156285` and `CVE-2026-156286`.
+- Requires `phil/redirects-bundle` 0.2.3-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.1.4-alpha - 2026-12-18
 
 ### Changed
