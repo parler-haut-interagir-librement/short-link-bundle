@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b08dd0e705c237723185bc9f3c132c85ccde7619da3c604d3e780522f1e07e02 -->
+<!-- phil-dev source-sha256=73bff0d09c2c1882b4cb8f7e2e71a4da6d4e22e268c803c976cb2b54c818ca34 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,28 @@
 Tous les changements notables de `phil/short-link-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-26
+
+### Modifié
+
+- **Rupture.** La liste des liens écrit un simple tableau, marqué `data-slot="table"`, sans les classes `isTable…` que
+  `phil/ux-css` 0.9 n'a plus.
+- **Rupture.** Les champs, l'avis et la pagination de l'administration sont marqués par les `data-slot` du kit,
+  `field`, `alert`, `pagination` et leurs parties, sans les classes `isField…`, `isAlert…` et `isPagination…`, que
+  `phil/ux-css` 0.9 n'a plus. Les styles d'un site qui lisent une de ces classes lisent plutôt le `data-slot`.
+- Suggère `phil/ux-css`, et le refuse avant la 0.9 quand il est installé.
+- Accepte `phil/rate-limit` 0.2, la version mineure qu'ouvre sa branche principale, ainsi que 0.1.3.
+- Les dépendances de développement acceptent `phil/safe-http` 0.6, la version mineure qu'ouvre sa branche principale,
+  ainsi que 0.5.
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Sécurité
+
+- Refuse `phil/analytics-bundle` avant la 0.4.1-alpha, sa dernière version de sécurité, quand il est installé ; les
+  versions antérieures ne sont plus acceptées.
+- Exige `phil/redirects-bundle` 0.2.4-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.1.5-alpha - 2026-12-22
 

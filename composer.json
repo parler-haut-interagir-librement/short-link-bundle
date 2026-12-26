@@ -26,8 +26,8 @@
         "doctrine/dbal": "^4.6",
         "doctrine/orm": "^3.8",
         "phil/qr-code": "^0.1.3@dev",
-        "phil/rate-limit": "^0.1.3@dev",
-        "phil/redirects-bundle": "^0.2.3@dev",
+        "phil/rate-limit": "^0.1.3@dev || ^0.2@dev",
+        "phil/redirects-bundle": "^0.2.4@dev",
         "phil/url": "^0.2@dev || ^0.3@dev",
         "psr/clock": "^1.0",
         "psr/log": "^3.0",
@@ -43,9 +43,10 @@
     },
     "require-dev": {
         "doctrine/doctrine-bundle": "^3.4",
-        "phil/analytics-bundle": "^0.4@dev",
+        "phil/analytics-bundle": "^0.4.1@dev",
+        "phil/bench": "^0.1@dev",
         "phil/dev-tools": "^0.9@alpha",
-        "phil/safe-http": "^0.5@dev",
+        "phil/safe-http": "^0.5@dev || ^0.6@dev",
         "phpunit/phpunit": "^13.4",
         "psr/cache": "^3.0",
         "roave/security-advisories": "dev-latest",
@@ -69,6 +70,8 @@
         "twig/twig": "^3.32.1"
     },
     "conflict": {
+        "phil/analytics-bundle": "<0.4.1",
+        "phil/ux-css": "<0.9",
         "symfony/form": "<8.2.2",
         "symfony/routing": "<8.2.2",
         "symfony/security-core": "<8.2.2",
@@ -77,6 +80,7 @@
     "suggest": {
         "phil/analytics-bundle": "To count each visit as a server event of the analytics",
         "phil/safe-http": "To read each target before saving it, refusing private networks and targets that do not answer",
+        "phil/ux-css": "For the look of the administration",
         "symfony/form": "For the form of a short link and the administration",
         "symfony/security-csrf": "For the CSRF token of the administration's buttons",
         "symfony/translation": "For the administration in English and French",
@@ -96,7 +100,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         }
     }
 }

@@ -6,6 +6,26 @@ All notable changes to `phil/short-link-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-26
+
+### Changed
+
+- **Break.** The list of the links writes a plain table, marked `data-slot="table"`, without the classes `isTable…` that
+  `phil/ux-css` 0.9 no longer has.
+- **Break.** The fields, the notice and the pagination of the administration are marked by the `data-slot` of the kit,
+  `field`, `alert`, `pagination` and their parts, without the classes `isField…`, `isAlert…` and `isPagination…`, which
+  `phil/ux-css` 0.9 no longer has. The styles of a site that read any of these classes read the `data-slot` instead.
+- Suggests `phil/ux-css`, and refuses it before 0.9 when installed.
+- Accepts `phil/rate-limit` 0.2, the minor version its main branch opens, as well as 0.1.3.
+- The development requirements accept `phil/safe-http` 0.6, the minor version its main branch opens, as well as 0.5.
+- The development requirements name `phil/bench`, which runs the benchmarks.
+
+### Security
+
+- Refuses `phil/analytics-bundle` before 0.4.1-alpha when installed, its latest security release; earlier versions are no
+  longer accepted.
+- Requires `phil/redirects-bundle` 0.2.4-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.1.5-alpha - 2026-12-22
 
 ### Changed
