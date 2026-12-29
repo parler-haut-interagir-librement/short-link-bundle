@@ -6,6 +6,18 @@ All notable changes to `phil/short-link-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-29
+
+### Added
+
+- `ShortLink::revision()` and `ShortLinkDraft::$revision`, which tell a draft older than the link.
+
+### Fixed
+
+- The form of a short link opened before someone else changed the link no longer undoes that change, such as turning a
+  disabled link back on: it is refused, with a message. A template of yours that replaces `admin/form.html.twig` skips
+  the hidden fields and keeps `form_end()`.
+
 ## 0.2.0-alpha - 2026-12-26
 
 ### Changed
